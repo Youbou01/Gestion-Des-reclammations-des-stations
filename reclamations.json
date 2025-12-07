@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "nom": "kuk",
+        "prenom": "nn",
+        "wilaya": "jj",
+        "station": "ll",
+        "type": "Panne",
+        "gravite": "Faible",
+        "description": ":",
+        "history": [
+            {
+                "date": "2025-02-08 01:17",
+                "action": "R\u00e9clamation ajout\u00e9e"
+            },
+            {
+                "date": "2025-02-08 01:18",
+                "action": "Mise \u00e0 jour par l'assistant : Transmis \u00e0 l'administrateur"
+            }
+        ],
+        "details_assistant": "suspicious",
+        "status": "Transmis \u00e0 l&#039;administrateur"
+    },
+    {
+        "id": 2,
+        "nom": "kuk",
+        "prenom": "nn",
+        "wilaya": "jj",
+        "station": "kuku",
+        "type": "Panne",
+        "gravite": "\u00c9lev\u00e9e",
+        "description": "o",
+        "history": [
+            {
+                "date": "2025-02-08 01:17",
+                "action": "R\u00e9clamation ajout\u00e9e"
+            },
+            {
+                "date": "2025-02-08 01:19",
+                "action": "Mise \u00e0 jour par l'assistant : En attente"
+            },
+            {
+                "date": "2025-02-08 01:19",
+                "action": "Mise \u00e0 jour par l'assistant : Transmis \u00e0 l'administrateur"
+            }
+        ],
+        "details_assistant": "suspicious",
+        "status": "Transmis \u00e0 l&#039;administrateur"
+    }
+]

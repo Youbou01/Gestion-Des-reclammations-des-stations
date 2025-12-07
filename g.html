@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agil Energy - Fournisseur d'Énergie</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: url('b.png') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        .btn {
+            background: red;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .hero {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+        }
+        .hero h1 {
+            font-size: 3rem;
+        }
+        .highlight {
+            color: red;
+        }
+        .hero input {
+            margin: 20px 0;
+            padding: 10px;
+            width: 300px;
+            border: none;
+            border-radius: 5px;
+        }
+        .large {
+            font-size: 1.2rem;
+        }
+        footer {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Agil Energy</div>
+            <ul>
+                <li><a href="#">Nos Services</a></li>
+                <li><a href="#">Solutions</a></li>
+                <li><a href="#">Blog & Actualités</a></li>
+                <li><a href="#">À Propos</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+            <button class="btn">Demander une Consultation →</button>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>Nous Fournissons <span class="highlight">l'Énergie de Demain.</span></h1>
+            <p>Découvrez comment Agil Energy optimise la gestion énergétique et fournit des solutions innovantes.<br> Contactez-nous dès aujourd'hui.</p>
+            <input type="text" placeholder="Votre Entreprise">
+            <button class="btn large">Demander une Consultation →</button>
+        </div>
+    </section>
+    <footer>
+        <p>Votre Partenaire Énergétique de Confiance</p>
+    </footer>
+</body>
+</html>

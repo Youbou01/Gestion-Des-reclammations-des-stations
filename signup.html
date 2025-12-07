@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - AGIL</title>
+    <style>
+        /* Mise en page générale */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('signup.jpg'); /* Remplacez 'background.jpg' par le chemin de votre image */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 600px;
+            background-color: rgba(0, 0, 0, 0.7); /* Fond sombre semi-transparent pour contraster avec l'image */
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            animation: logo-animation 2s infinite; /* Animation de rotation initiale */
+            transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease; /* Transition pour agrandir l'image */
+        }
+
+        .company-name h1 {
+            color: yellow;
+            margin-left: 10px;
+        }
+
+      
+        /* Effet lorsque le curseur est sur le logo */
+        .logo img:hover {
+            transform: scale(1.5); /* Agrandir l'image à 1.5x sa taille */
+            animation: none; /* Arrêter l'animation de rotation */
+        }
+
+        /* Formulaire d'inscription */
+        .signup-form {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #444;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: yellow;
+            border: none;
+            border-radius: 5px;
+            color: black;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #f4d03f;
+        }
+
+        a {
+            color: yellow;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header avec logo et nom de la société -->
+        <header>
+            <div class="logo">
+                <img src="logo.jpg" alt="Logo AGIL">
+            </div>
+            <div class="company-name">
+                <h1>Société Nationale de Distribution de Pétrole</h1>
+            </div>
+        </header>
+        
+        <!-- Formulaire d'inscription -->
+        <div class="signup-form">
+            <h2>Créer un compte</h2>
+            <form action="/submit_signup" method="POST">
+                <div>
+                    <div class="input-group">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="name" name="name" required placeholder="entrez votre nom">
+                </div>
+                <div>
+                    <div class="input-group">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" required placeholder="entrez votre Prénom">
+                </div>
+                <div>
+                    <div class="input-group">
+                        <label for="name">Numéro de téléphone</label>
+                        <input type="" id="Numéro" name="Numéro" required placeholder="entrez votre numéro de téléphone">
+                </div>
+                <div class="input-group">
+                    <label for="email">Adresse Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Entrez votre email">
+                </div>
+                <div class="input-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" required placeholder="Créez un mot de passe">
+                </div>
+                <div class="input-group">
+                    <label for="confirm_password">Confirmer le mot de passe</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirmez votre mot de passe">
+                </div>
+                <button type="submit">S'inscrire</button>
+            </form>
+            <p>Déjà inscrit ? <a href="login.html" target="_blank">Se connecter</a></p>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
