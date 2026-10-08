@@ -1,61 +1,11 @@
 <?php
-// Vérifier si un ID est passé dans l'URL
-if (isset($_GET['id'])) {
-    $id = $_GET['id'];
-
-    // Lire le fichier JSON
-    $json_file = 'reclamations.json';
-    $selected_reclamation = null;
-
-    if (file_exists($json_file)) {
-        $json_data = file_get_contents($json_file);
-        $reclamations = json_decode($json_data, true);
-
-        // Trouver la réclamation correspondante
-        foreach ($reclamations as $reclamation) {
-            if ($reclamation['id'] == $id) {
-                $selected_reclamation = $reclamation;
-                break;
-            }
-        }
-    }
-}
-
-// Si la réclamation n'est pas trouvée, afficher un message d'erreur et arrêter l'exécution
-if (!$selected_reclamation) {
-    echo "Réclamation non trouvée.";
-    exit;
-}
+declare(strict_types=1);
+require_once __DIR__ . '/functions.php';
+require_role('manager','assistant','administrator');
+$id=filter_input(INPUT_GET,'id',FILTER_VALIDATE_INT); $c=$id?find_complaint($id):null;
+if(!$c){http_response_code(404);layout_start('Introuvable');echo '<section class="card"><h1>Réclamation introuvable</h1></section>';layout_end();exit;}
+layout_start('Détails');
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Détails de la Réclamation</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <h1>Détails de la Réclamation</h1>
-        <a href="admin.php">Retour</a>
-    </header>
-
-    <section class="reclamation-details">
-        <h2>Réclamation ID: <?php echo htmlspecialchars($selected_reclamation['id']); ?></h2>
-        <p><strong>Nom du Gérant:</strong> <?php echo htmlspecialchars($selected_reclamation['nom'] ?? 'Non renseigné'); ?></p>
-        <p><strong>Station:</strong> <?php echo htmlspecialchars($selected_reclamation['station'] ?? 'Non renseigné'); ?></p>
-        <p><strong>Description:</strong> <?php echo htmlspecialchars($selected_reclamation['description'] ?? 'Non renseignée'); ?></p>
-        <p><strong>Statut:</strong> <?php echo htmlspecialchars($selected_reclamation['status'] ?? 'En attente'); ?></p>
-
-        <!-- Ajout de la réponse de l'assistant -->
-        <?php if (!empty($selected_reclamation['details_assistant'])): ?>
-            <h2>Réponse de l'Assistant</h2>
-            <p><?php echo nl2br(htmlspecialchars($selected_reclamation['details_assistant'])); ?></p>
-        <?php else: ?>
-            <p><strong>Aucune réponse de l'assistant pour le moment.</strong></p>
-        <?php endif; ?>
-    </section>
-</body>
-</html>
+<section class="card"><div class="row-between"><h1>Réclamation #<?=h($c['id'])?></h1><a class="button" href="javascript:history.back()">Retour</a></div><div class="details-grid">
+<p><strong>Gérant :</strong> <?=h(($c['nom']??'').' '.($c['prenom']??''))?></p><p><strong>Wilaya :</strong> <?=h($c['wilaya']??'')?></p><p><strong>Station :</strong> <?=h($c['station']??'')?></p><p><strong>Type :</strong> <?=h($c['type']??'')?></p><p><strong>Gravité :</strong> <?=h($c['gravite']??'')?></p><p><strong>Statut :</strong> <?=h($c['status']??'En attente')?></p><p><strong>Priorité :</strong> <?=h($c['priorite']??'Non définie')?></p></div><h2>Description</h2><p class="description"><?=nl2br(h($c['description']??''))?></p><h2>Réponse de l’assistant</h2><p class="description"><?=nl2br(h($c['details_assistant']??'Aucune réponse.'))?></p><h2>Historique</h2><ul class="history"><?php foreach(($c['history']??[]) as $event): ?><li><strong><?=h($event['date']??'')?></strong> — <?=h($event['action']??'')?></li><?php endforeach;?></ul></section>
+<?php layout_end(); ?>

@@ -1,153 +1,34 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/functions.php';
+require_role('manager');
+
+$stations = read_json(STATIONS_FILE);
+$errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Charger le fichier JSON
-    $data = file_get_contents('reclamations.json');
-    $reclamations = json_decode($data, true) ?? [];
-
-    // Nouvelle réclamation
-    $newReclamation = [
-        "id" => count($reclamations) + 1,
-        "nom" => htmlspecialchars($_POST['nom']),
-        "prenom" => htmlspecialchars($_POST['prenom']),
-        "wilaya" => htmlspecialchars($_POST['wilaya']),
-        "station" => htmlspecialchars($_POST['station']),
-        "type" => htmlspecialchars($_POST['type']),
-        "gravite" => htmlspecialchars($_POST['gravite']),
-        "description" => htmlspecialchars($_POST['description']),
-        "history" => [
-            [
-                "date" => date("Y-m-d H:i"),
-                "action" => "Réclamation ajoutée"
-            ]
-        ]
-    ];
-
-    // Ajouter au tableau et sauvegarder
-    $reclamations[] = $newReclamation;
-    file_put_contents('reclamations.json', json_encode($reclamations, JSON_PRETTY_PRINT));
-
-    // Redirection
-    header('Location: index.php');
-    exit();
+    verify_csrf();
+    $nom = trim($_POST['nom'] ?? ''); $prenom = trim($_POST['prenom'] ?? '');
+    $wilaya = trim($_POST['wilaya'] ?? ''); $station = trim($_POST['station'] ?? '');
+    $type = trim($_POST['type'] ?? ''); $gravite = trim($_POST['gravite'] ?? ''); $description = trim($_POST['description'] ?? '');
+    if (!$nom || !$prenom || !$wilaya || !$station || !$type || !$gravite || !$description) $errors[] = 'Tous les champs sont obligatoires.';
+    if (!$errors) {
+        $all = read_json(COMPLAINTS_FILE);
+        $c = ['id'=>next_id($all),'nom'=>$nom,'prenom'=>$prenom,'wilaya'=>$wilaya,'station'=>$station,'type'=>$type,'gravite'=>$gravite,'description'=>$description,'status'=>'En attente','details_assistant'=>'','history'=>[]];
+        add_history($c, 'Réclamation ajoutée par le gérant');
+        $all[] = $c; write_json(COMPLAINTS_FILE, $all);
+        header('Location: index.php'); exit;
+    }
 }
+layout_start('Nouvelle réclamation');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajouter une Réclamation</title>
-
-    <style>
-        /* Réinitialisation */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    backdrop-filter: blur(5px);
-    color: white;
-    background-image: url('back.jpg'); /* Remplacez 'background.jpg' par le chemin de votre image */
-}
-
-.container {
-    background: rgba(78, 75, 75, 0.85);
-    padding: 30px;
-    border-radius: 10px;
-    width: 600px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    text-align: center;
-}
-
-h1 {
-    font-size: 22px;
-    margin-bottom: 20px;
-    color: yellow;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-}
-
-label {
-    text-align: left;
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border: none;
-    border-radius: 5px;
-    background: #333;
-    color: white;
-}
-
-button {
-    margin-top: 20px;
-    padding: 10px;
-    background: yellow;
-    color: black;
-    font-size: 16px;
-    font-weight: bold;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-button:hover {
-    background: orange;
-}
-
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Ajouter une Réclamation</h1>
-        <form action="add.php" method="POST" id="reclamationForm">
-            <label for="nom">Nom :</label>
-            <input type="text" id="nom" name="nom" required>
-            
-            <label for="prenom">Prénom :</label>
-            <input type="text" id="prenom" name="prenom" required>
-
-            <label for="prenom">wilaya:</label>
-            <input type="text" id="wilaya" name="wilaya" required>
-            
-            <label for="station">Station :</label>
-            <input type="text" id="station" name="station" required>
-            
-            <label for="type">Type de Problème :</label>
-            <select id="type" name="type" required>
-                <option value="Panne">Panne</option>
-                <option value="Retard">Retard</option>
-                <option value="Autre">Autre</option>
-            </select>
-
-            <label for="gravite">Gravité :</label>
-            <select id="gravite" name="gravite" required>
-                <option value="Faible">Faible</option>
-                <option value="Moyenne">Moyenne</option>
-                <option value="Élevée">Élevée</option>
-            </select>
-            
-            <label for="description">Description :</label>
-            <textarea id="description" name="description" required></textarea>
-            
-            <button type="submit">Ajouter</button>
-        </form>
-    </div>
-    <script src="scripts.js"></script>
-</body>
-</html>
+<section class="card form-card"><h1>Nouvelle réclamation</h1>
+<?php foreach ($errors as $e): ?><div class="alert error"><?= h($e) ?></div><?php endforeach; ?>
+<form method="post">
+<?= csrf_field() ?>
+<div class="grid two"><label>Nom<input name="nom" value="<?= h($_POST['nom'] ?? current_user()['nom'] ?? '') ?>" required></label><label>Prénom<input name="prenom" value="<?= h($_POST['prenom'] ?? current_user()['prenom'] ?? '') ?>" required></label></div>
+<div class="grid two"><label>Wilaya<input name="wilaya" value="<?= h($_POST['wilaya'] ?? current_user()['wilaya'] ?? '') ?>" required></label><label>Station<select name="station" required><option value="">Choisir</option><?php foreach($stations as $s): ?><option <?= ($_POST['station'] ?? '') === $s['nom'] ? 'selected' : '' ?>><?= h($s['nom']) ?></option><?php endforeach; ?></select></label></div>
+<div class="grid two"><label>Type<select name="type"><option>Panne</option><option>Retard</option><option>Problème technique</option><option>Problème mécanique</option><option>Problème lié aux huiles</option><option>Autre</option></select></label><label>Gravité<select name="gravite"><option>Faible</option><option>Moyenne</option><option>Élevée</option></select></label></div>
+<label>Description<textarea name="description" rows="6" required><?= h($_POST['description'] ?? '') ?></textarea></label>
+<div class="actions"><button class="primary">Ajouter</button><a class="button" href="index.php">Annuler</a></div>
+</form></section>
+<?php layout_end(); ?>

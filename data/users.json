@@ -1,0 +1,29 @@
+[
+    {
+        "id": "00G001",
+        "nom": "Ben Salah",
+        "prenom": "Ahmed",
+        "email": "manager@agil.test",
+        "password": "$2y$12$BAxFZCIsPm8uxugujizznehL1S4aQW8C1HMjaYilDZgyjn3GXYsBO",
+        "role": "manager",
+        "wilaya": "Tunis"
+    },
+    {
+        "id": "0AS001",
+        "nom": "Trabelsi",
+        "prenom": "Sarra",
+        "email": "assistant@agil.test",
+        "password": "$2y$12$BAxFZCIsPm8uxugujizznehL1S4aQW8C1HMjaYilDZgyjn3GXYsBO",
+        "role": "assistant",
+        "wilaya": "Tunis"
+    },
+    {
+        "id": "00A001",
+        "nom": "Mansouri",
+        "prenom": "Yassine",
+        "email": "admin@agil.test",
+        "password": "$2y$12$BAxFZCIsPm8uxugujizznehL1S4aQW8C1HMjaYilDZgyjn3GXYsBO",
+        "role": "administrator",
+        "wilaya": "Tunis"
+    }
+]
